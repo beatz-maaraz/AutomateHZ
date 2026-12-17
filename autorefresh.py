@@ -212,12 +212,13 @@ def create_dynamic_icon(hz, is_plugged_in):
     
     # Draw soft drop shadow / outline for readability on light/dark taskbars
     for dx, dy in [(-2,-2), (2,-2), (-2,2), (2,2), (0,-2), (0,2), (-2,0), (2,0)]:
-        draw.text((x + dx, y + dy), text_str, fill=(0, 0, 0, 200), font=font)
+        draw.text((x + dx, y + dy), text_str, fill=(9, 9, 11, 220), font=font)
         
-    draw.text((x, y), text_str, fill=(255, 255, 255, 255), font=font)
+    draw.text((x, y), text_str, fill=(250, 250, 250, 255), font=font)
     
     # Draw a sleek glowing battery/power status pill at the bottom
-    indicator_color = (0, 240, 255, 255) if is_plugged_in else (16, 185, 129, 255)
+    # Plugged in: --brand-primary (#ff3b5c) | Battery: --brand-secondary (#ff8a00)
+    indicator_color = (255, 59, 92, 255) if is_plugged_in else (255, 138, 0, 255)
     
     # Draw glowing pill
     pill_w = 40
@@ -457,7 +458,7 @@ def main():
     icon_instance = pystray.Icon(
         name="AutoRefreshRate",
         icon=initial_img,
-        title="AutoRefresh Rate Monitor",
+        title="AutoRefresh Rate Monitor v1.0.1",
         menu=create_menu()
     )
     
